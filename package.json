@@ -1,0 +1,9 @@
+{
+  "name": "transparencia-iespp",
+  "version": "1.0.0",
+  "description": "Portal de Transparencia - IESPP Virgen del Carmen",
+  "scripts": {
+    "dev": "npx live-server --port=3000 --open=/"
+  },
+  "devDependencies": {}
+}
