@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transparencia - IESPP Virgen del Carmen</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo-text {
+            font-size: 12px;
+            color: #2e3a87;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2e3a87;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff8c00;
+        }
+
+        .btn-transparencia {
+            background: #ff8c00;
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 4px;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 5%;
+        }
+
+        /* Transparencia Section */
+        .transparencia-section {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .transparencia-content h1 {
+            color: #2e3a87;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .transparencia-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .quick-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .quick-btn {
+            background: #fff;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .quick-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .quick-btn i {
+            font-size: 32px;
+            color: #2e3a87;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .quick-btn span {
+            color: #2e3a87;
+            font-weight: 600;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .sidebar-item {
+            background: #3a4a8c;
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: background 0.3s;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .sidebar-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .sidebar-item:last-child {
+            border-radius: 0 0 8px 8px;
+            border-bottom: none;
+        }
+
+        .sidebar-item:hover {
+            background: #2e3a87;
+        }
+
+        .sidebar-item-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .sidebar-item i:first-child {
+            font-size: 24px;
+        }
+
+        .sidebar-item span {
+            font-weight: 600;
+        }
+
+        .expand-icon {
+            width: 30px;
+            height: 30px;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Investigacion Section */
+        .investigacion-section {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .investigacion-content h2 {
+            color: #2e3a87;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .investigacion-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .investigacion-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .investigacion-card-content {
+            padding: 20px;
+        }
+
+        .investigacion-card-content p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .investigacion-card-content strong {
+            color: #2e3a87;
+        }
+
+        /* Right Panel */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .btn-estadisticas {
+            background: #ff8c00;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: none;
+            text-transform: uppercase;
+        }
+
+        .btn-estadisticas:hover {
+            background: #e67e00;
+        }
+
+        .btn-estadisticas i {
+            font-size: 24px;
+        }
+
+        .banner-licencia {
+            background: linear-gradient(135deg, #1e3a8c 0%, #3b82f6 100%);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .banner-licencia::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 100%;
+            height: 200%;
+            background: rgba(255,255,255,0.1);
+            transform: rotate(30deg);
+        }
+
+        .banner-licencia .star-badge {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background: white;
+            color: #1e3a8c;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .banner-licencia h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .banner-licencia h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .banner-licencia p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        /* Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: #3a4a8c;
+            color: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            background: #2e3a87;
+        }
+
+        .info-card i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .info-card span {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: #2e3a87;
+            color: white;
+            padding: 40px 5%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 200px 1fr 200px;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .footer-logo img {
+            height: 80px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-link i {
+            font-size: 24px;
+            width: 30px;
+        }
+
+        .footer-contact {
+            text-align: center;
+        }
+
+        .footer-contact h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .footer-social {
+            text-align: right;
+        }
+
+        .footer-social h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: #ff8c00;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #e67e00;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .transparencia-section,
+            .investigacion-section {
+                grid-template-columns: 1fr;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+
+            .footer-social {
+                text-align: center;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+
+        /* Expandable content */
+        .expandable-content {
+            display: none;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 0 0 8px 8px;
+            margin-top: -5px;
+            margin-bottom: 10px;
+        }
+
+        .expandable-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="logo">
+                <img src="https://via.placeholder.com/50x50/2e3a87/ffffff?text=IESPP" alt="Logo IESPP">
+                <div class="logo-text">IESPP<br>VIRGEN DEL CARMEN</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">NOSOTROS</a></li>
+                    <li><a href="#">PROGRAMAS</a></li>
+                    <li><a href="#">ADMISIÓN</a></li>
+                    <li><a href="#">NOTICIAS</a></li>
+                    <li><a href="#">CONTACTO</a></li>
+                    <li><a href="#" class="btn-transparencia">TRANSPARENCIA</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Transparencia Section -->
+        <section class="transparencia-section">
+            <div class="transparencia-content">
+                <h1>Transparencia</h1>
+                <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>
+                <div class="quick-buttons">
+                    <button class="quick-btn" onclick="showAlert('Programas')">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Programas</span>
+                    </button>
+                    <button class="quick-btn" onclick="showAlert('Horarios')">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Horarios</span>
+                    </button>
+                </div>
+            </div>
+            <div class="sidebar">
+                <div class="sidebar-item" onclick="toggleExpand(this)">
+                    <div class="sidebar-item-content">
+                        <i class="fas fa-pencil-alt"></i>
+                        <span>Becas y<br>Créditos</span>
+                    </div>
+                    <div class="expand-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="expandable-content">
+                    <p>Información sobre becas disponibles y opciones de crédito educativo para estudiantes.</p>
+                </div>
+                <div class="sidebar-item" onclick="toggleExpand(this)">
+                    <div class="sidebar-item-content">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Costos</span>
+                    </div>
+                    <div class="expand-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="expandable-content">
+                    <p>Detalle de costos de matrícula, pensiones y otros pagos del instituto.</p>
+                </div>
+                <div class="sidebar-item" onclick="toggleExpand(this)">
+                    <div class="sidebar-item-content">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Docentes</span>
+                    </div>
+                    <div class="expand-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="expandable-content">
+                    <p>Información sobre el cuerpo docente, sus especializaciones y experiencia.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Investigacion Section -->
+        <section class="investigacion-section">
+            <div class="investigacion-content">
+                <h2>Investigación</h2>
+                <div class="investigacion-card">
+                    <img src="image 12.png" alt="Investigación">
+                    <div class="investigacion-card-content">
+                        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit cubilia purus malesuada, cras ligula est arcu ....</p>
+                        <strong>Lorem ipsum.</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <button class="btn-estadisticas" onclick="showAlert('Estadísticas')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>ESTADISTICAS</span>
+                </button>
+                <div class="banner-licencia">
+                    <div class="star-badge"><i class="fas fa-certificate"></i></div>
+                    <h3>INSTITUTO</h3>
+                    <h2>LICENCIADO</h2>
+                    <p>POR MINEDU</p>
+                    <p style="font-size: 10px; margin-top: 5px;">R.M N° 606-2019</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Cards -->
+        <section class="info-cards">
+            <div class="info-card" onclick="showAlert('Reglamento')">
+                <i class="fas fa-file-alt"></i>
+                <span>Reglamento</span>
+            </div>
+            <div class="info-card" onclick="showAlert('Inversiones')">
+                <i class="fas fa-home"></i>
+                <span>Inversiones</span>
+            </div>
+            <div class="info-card" onclick="showAlert('Procedimientos')">
+                <i class="fas fa-user-tie"></i>
+                <span>Procedimientos</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="https://via.placeholder.com/80x80/ffffff/2e3a87?text=Logo" alt="Logo">
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">
+                    <i class="fas fa-book-open"></i>
+                    <span>Libro de<br>Reclamaciones</span>
+                </a>
+                <a href="#" class="footer-link">
+                    <i class="fas fa-desktop"></i>
+                    <span>Mesa de<br>Partes Virtual</span>
+                </a>
+            </div>
+            <div class="footer-contact">
+                <h3>Contactanos</h3>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>951586387</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>iespp-vc@eespvpaucartambo.edu.pe</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Sunchubamba Km. 07 Carretera<br>Paucartambo - Challabamba - Cusco</span>
+                </div>
+            </div>
+            <div class="footer-social">
+                <h3>Siguenos</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Todos los Derechos Reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle expandable sidebar items
+        function toggleExpand(element) {
+            const expandable = element.nextElementSibling;
+            const icon = element.querySelector('.expand-icon i');
+            
+            if (expandable && expandable.classList.contains('expandable-content')) {
+                expandable.classList.toggle('active');
+                
+                // Toggle icon
+                if (expandable.classList.contains('active')) {
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus');
+                } else {
+                    icon.classList.remove('fa-minus');
+                    icon.classList.add('fa-plus');
+                }
+            }
+        }
+
+        // Show alert for buttons
+        function showAlert(section) {
+            alert(`Sección: ${section}\n\nAquí se redirigiría a la página de ${section}`);
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        // Add hover effect to cards
+        document.querySelectorAll('.info-card, .quick-btn').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.info-card, .investigacion-card, .sidebar-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Initialize elements as visible after load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.info-card, .investigacion-card, .sidebar-item').forEach((el, index) => {
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
